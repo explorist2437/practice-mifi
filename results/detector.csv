@@ -1,0 +1,41 @@
+id,text,expected,baseline,actual
+P01,I have seen him yesterday.,1,1,1
+P02,She has finished the test two hours ago.,1,1,1
+P03,They have moved to Boston last year.,1,1,1
+P04,He has bought a new phone last week.,1,1,1
+P05,We have played chess last night.,1,1,1
+P06,I’ve visited Spain in 2019.,1,0,1
+P07,He's lost his keys yesterday.,1,0,1
+P08,We haven't met them last summer.,1,0,1
+P09,She has called me last Tuesday.,1,1,1
+P10,I've been to Rome three years ago.,1,0,1
+P11,Tom has arrived in 2020.,1,0,1
+P12,They have left on 4 May 2018.,1,0,0
+P13,"If I would have known, I would have called.",1,1,1
+P14,"If he would be taller, he could reach it.",1,1,1
+P15,"If we would live nearby, we would walk.",1,1,1
+P16,"If she would have studied, she would have passed.",1,0,1
+P17,"If they would own a car, they would drive.",1,0,1
+P18,"If you would be a bird, you could fly.",1,0,1
+P19,"If it would be warmer, I would swim.",1,0,1
+P20,"If Anna would be older, she could vote.",1,0,0
+N01,I saw him yesterday.,0,0,0
+N02,She has finished the test.,0,0,0
+N03,They moved last year.,0,0,0
+N04,Have you ever been to Spain?,0,0,0
+N05,I have lived here since last winter.,0,1,0
+N06,I've been busy since yesterday.,0,0,0
+N07,Did you have lunch yesterday?,0,1,1
+N08,We have a photo from last summer.,0,1,1
+N09,She has the last ticket.,0,1,0
+N10,The party was two days ago.,0,0,0
+N11,He has known her since 2019.,0,0,0
+N12,I've already sent the file.,0,0,0
+N13,"If I had known, I would have called.",0,0,0
+N14,"If he were taller, he could reach it.",0,0,0
+N15,"If we lived nearby, we would walk.",0,0,0
+N16,"If she had studied, she would have passed.",0,0,0
+N17,"If they had a car, they would drive.",0,0,0
+N18,I wonder if you would help me.,0,0,1
+N19,She asked if I would come.,0,1,1
+N20,"If it were warmer, I would swim.",0,0,0

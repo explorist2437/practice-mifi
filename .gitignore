@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local archives and credentials from the original upload
+/LLM.zip
+/XX_OxfordFox*.zip

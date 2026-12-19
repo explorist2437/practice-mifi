@@ -1,0 +1,73 @@
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s, color 0.25s;
+}
+.duo-card {
+  border: 2px solid #e2e8f0;
+  border-bottom-width: 4px;
+  border-radius: 1.25rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dark .duo-card {
+  border-color: #334155;
+  background-color: #1e293b;
+}
+.duo-btn {
+  border-bottom-width: 4px;
+  transition: all 0.1s;
+}
+.duo-btn:active:not(:disabled) {
+  border-bottom-width: 0px;
+  transform: translateY(4px);
+}
+.checkpoint-node {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.checkpoint-node:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+@keyframes popIn {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+  animation: popIn 0.22s ease-out forwards;
+}
+@keyframes floatMascot {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+.mascot-float {
+  animation: floatMascot 3s ease-in-out infinite;
+}
+#left-sidebar {
+  overflow-x: hidden;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s, transform 0.25s;
+}
+#left-sidebar .sidebar-compact-stats {
+  display: none;
+}
+#left-sidebar.sidebar-collapsed {
+  width: 4.5rem !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+#left-sidebar.sidebar-collapsed .sidebar-label,
+#left-sidebar.sidebar-collapsed .sidebar-expanded-stats {
+  display: none !important;
+}
+#left-sidebar.sidebar-collapsed .sidebar-compact-stats {
+  display: flex !important;
+}
+#left-sidebar.sidebar-collapsed [data-nav-page] {
+  justify-content: center !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#left-sidebar.sidebar-hidden-desktop {
+  width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  border-right-width: 0 !important;
+  overflow: hidden !important;
+}

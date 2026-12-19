@@ -1,0 +1,36 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment files and editor artifacts
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+
+# Local conversation history (may contain personal information)
+Application/Database/chats.json
+Application/Database/schedules.json
+Application/Database/schedule_versions.json
+Application/Database/*.json.tmp
+
+# Generated LLM evaluation report
+evaluation/llm_eval_result.json
+
+# Local model choice (not part of source archive)
+Application/Database/model_settings.json

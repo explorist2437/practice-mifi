@@ -1,0 +1,41 @@
+id,label,text
+P01,1,I have seen him yesterday.
+P02,1,She has finished the test two hours ago.
+P03,1,They have moved to Boston last year.
+P04,1,He has bought a new phone last week.
+P05,1,We have played chess last night.
+P06,1,I’ve visited Spain in 2019.
+P07,1,He's lost his keys yesterday.
+P08,1,We haven't met them last summer.
+P09,1,She has called me last Tuesday.
+P10,1,I've been to Rome three years ago.
+P11,1,Tom has arrived in 2020.
+P12,1,They have left on 4 May 2018.
+P13,1,"If I would have known, I would have called."
+P14,1,"If he would be taller, he could reach it."
+P15,1,"If we would live nearby, we would walk."
+P16,1,"If she would have studied, she would have passed."
+P17,1,"If they would own a car, they would drive."
+P18,1,"If you would be a bird, you could fly."
+P19,1,"If it would be warmer, I would swim."
+P20,1,"If Anna would be older, she could vote."
+N01,0,I saw him yesterday.
+N02,0,She has finished the test.
+N03,0,They moved last year.
+N04,0,Have you ever been to Spain?
+N05,0,I have lived here since last winter.
+N06,0,I've been busy since yesterday.
+N07,0,Did you have lunch yesterday?
+N08,0,We have a photo from last summer.
+N09,0,She has the last ticket.
+N10,0,The party was two days ago.
+N11,0,He has known her since 2019.
+N12,0,I've already sent the file.
+N13,0,"If I had known, I would have called."
+N14,0,"If he were taller, he could reach it."
+N15,0,"If we lived nearby, we would walk."
+N16,0,"If she had studied, she would have passed."
+N17,0,"If they had a car, they would drive."
+N18,0,I wonder if you would help me.
+N19,0,She asked if I would come.
+N20,0,"If it were warmer, I would swim."

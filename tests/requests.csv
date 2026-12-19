@@ -1,0 +1,41 @@
+id,label,text
+R01,curriculum,Объясни правило
+R02,curriculum,Почему тут Past Simple?
+R03,curriculum,Приведи пример
+R04,curriculum,В чем разница между been и gone?
+R05,curriculum,Как работает это время?
+R06,curriculum,Мне непонятно это предложение
+R07,curriculum,Хочу разобраться в теории
+R08,curriculum,Explain the difference
+R09,curriculum,Когда нужен этот глагол?
+R10,curriculum,Объясни задание
+S01,srs,Дай задание
+S02,srs,Что мне повторить?
+S03,srs,Можно мини-тест?
+S04,srs,Потренируемся
+S05,srs,Запусти FSRS
+S06,srs,Хочу тренировку
+S07,srs,Пришли карточки
+S08,srs,Хочу ещё упражнение
+S09,srs,Quiz me please
+S10,srs,Дай тест по теме
+M01,memory,Где моя ошибка?
+M02,memory,Проверь фразу
+M03,memory,Сколько у меня ошибок?
+M04,memory,Какие ошибки я делал раньше?
+M05,memory,Проверь меня
+M06,memory,В чем я ошибся?
+M07,memory,Покажи слабые места
+M08,memory,Как исправить мою ошибку?
+M09,memory,Check my sentence
+M10,memory,Почему это ошибка?
+D01,speaking,Hello
+D02,speaking,Давай поговорим о деньгах
+D03,speaking,How are you?
+D04,speaking,I really like London
+D05,speaking,Задай мне вопрос
+D06,speaking,Let us talk about music
+D07,speaking,Can we practice speaking?
+D08,speaking,Предложи диалог
+D09,speaking,Я приехал на фестиваль
+D10,speaking,Мне нравится путешествовать

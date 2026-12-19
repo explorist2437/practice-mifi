@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360">
+  <title>OxfordFox. Потоки данных в браузере</title>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#72829a"/></marker>
+  </defs>
+  <rect width="1040" height="360" rx="18" fill="#f1f5fa"/>
+  <g stroke="#72829a" stroke-width="3" marker-end="url(#arrow)" fill="none">
+    <path d="M233 180H263V68H301"/>
+    <path d="M233 180H301"/>
+    <path d="M233 180H263V292H301"/>
+    <path d="M591 68H637V150H674"/>
+    <path d="M591 180H674"/>
+    <path d="M591 292H637V210H674"/>
+    <path d="M840 228V264"/>
+    <path d="M840 132V96"/>
+  </g>
+  <rect x="22" y="115" width="211" height="130" rx="12" fill="#142842"/>
+  <g fill="#fff" stroke="#bacedc" stroke-width="2">
+    <rect x="308" y="23" width="283" height="90" rx="12"/>
+    <rect x="308" y="135" width="283" height="90" rx="12"/>
+    <rect x="308" y="247" width="283" height="90" rx="12"/>
+    <rect x="680" y="21" width="320" height="72" rx="12"/>
+    <rect x="680" y="267" width="320" height="72" rx="12"/>
+  </g>
+  <rect x="680" y="132" width="320" height="96" rx="12" fill="#087666"/>
+  <g font-family="Noto Sans, sans-serif" text-anchor="middle" fill="#142842" font-size="24" font-weight="bold">
+    <text fill="white" x="127" y="165">Ученик</text>
+    <text x="450" y="62">Урок и квиз</text><text x="450" y="174">Чат Барнаби</text><text x="450" y="286">Повторение</text>
+    <text x="840" y="51">Интерфейс</text><text x="840" y="173" fill="white">appState</text><text x="840" y="297">localStorage</text>
+    <g font-size="19" font-weight="400">
+      <text x="127" y="196" fill="white">Выбор ответа</text><text x="127" y="220" fill="white">или сообщения</text>
+      <text x="450" y="91">Сверка с ключом</text><text x="450" y="203">Детектор → выбор роли</text><text x="450" y="315">Оценка от 1 до 4</text>
+      <text x="840" y="78">Подсказка, XP и журнал</text><text x="840" y="204" fill="white">Баллы и слабые темы</text><text x="840" y="324">Сохранение профиля</text>
+    </g>
+  </g>
+</svg>

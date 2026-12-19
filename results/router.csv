@@ -1,0 +1,41 @@
+id,text,expected,actual
+R01,Объясни правило,curriculum,curriculum
+R02,Почему тут Past Simple?,curriculum,curriculum
+R03,Приведи пример,curriculum,curriculum
+R04,В чем разница между been и gone?,curriculum,curriculum
+R05,Как работает это время?,curriculum,curriculum
+R06,Мне непонятно это предложение,curriculum,curriculum
+R07,Хочу разобраться в теории,curriculum,speaking
+R08,Explain the difference,curriculum,speaking
+R09,Когда нужен этот глагол?,curriculum,speaking
+R10,Объясни задание,curriculum,curriculum
+S01,Дай задание,srs,srs
+S02,Что мне повторить?,srs,srs
+S03,Можно мини-тест?,srs,srs
+S04,Потренируемся,srs,srs
+S05,Запусти FSRS,srs,srs
+S06,Хочу тренировку,srs,srs
+S07,Пришли карточки,srs,speaking
+S08,Хочу ещё упражнение,srs,speaking
+S09,Quiz me please,srs,speaking
+S10,Дай тест по теме,srs,srs
+M01,Где моя ошибка?,memory,memory
+M02,Проверь фразу,memory,memory
+M03,Сколько у меня ошибок?,memory,speaking
+M04,Какие ошибки я делал раньше?,memory,memory
+M05,Проверь меня,memory,memory
+M06,В чем я ошибся?,memory,speaking
+M07,Покажи слабые места,memory,speaking
+M08,Как исправить мою ошибку?,memory,memory
+M09,Check my sentence,memory,speaking
+M10,Почему это ошибка?,memory,curriculum
+D01,Hello,speaking,speaking
+D02,Давай поговорим о деньгах,speaking,speaking
+D03,How are you?,speaking,speaking
+D04,I really like London,speaking,speaking
+D05,Задай мне вопрос,speaking,speaking
+D06,Let us talk about music,speaking,speaking
+D07,Can we practice speaking?,speaking,speaking
+D08,Предложи диалог,speaking,speaking
+D09,Я приехал на фестиваль,speaking,speaking
+D10,Мне нравится путешествовать,speaking,speaking
