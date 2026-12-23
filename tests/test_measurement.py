@@ -15,3 +15,5 @@ def test_retries_only_fallbacks_and_retains_successful_wrong_answers(monkeypatch
     assert calls == ["ok", "fallback", "fallback"]
     assert attempts[0][1][1]["failed"] and not attempts[1][1][0]["failed"]
     assert rows == [{"actual":"wrong", "failed":False}] * 2
+    # Session evaluation passes a view over the scenario mapping.
+    assert run_eval.parallel(lambda pair: pair[1], {"2A":"example"}.items()) == ["example"]

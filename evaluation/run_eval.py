@@ -71,6 +71,7 @@ def save_rows(name, rows):
 
 def parallel(fn, items, *, audit=None, retries=0):
     """Retry failed calls only, retaining the attempts for the first three sets."""
+    items = list(items)
     rows = []
     remaining = list(range(len(items)))
     for run in range(retries+1):
