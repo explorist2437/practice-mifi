@@ -21,23 +21,20 @@ from backend.agents.base import Tools
 from backend.config import ROOT, load_settings
 from backend.course import TOPICS
 from backend.graph import Tutor
-from backend.llm import LLM
+from backend.llm import LLM, explain_error
 from backend.storage import Storage
 
 DATA, RESULTS = ROOT / "evaluation" / "data", ROOT / "results"
 WORKERS = 5  # параллельные запросы к API
 
-# Диалоги для замера времени и стабильности: обычные сообщения всех четырёх видов.
-MESSAGES = ["Hi! Yesterday I go to the cinema with my friend.", "The film was very interesting, I liked it a lot.",
-            "Объясни разницу между Past Simple и Present Perfect", "Дай мне задание", "Какие у меня ошибки?",
-            "Почему нельзя сказать I am knowing?", "I want to travel to Italy next summer.", "Хочу потренироваться",
-            "Проверь: She don't like coffee", "What do you think about winter holidays?"]
-# Сессия 1: фраза с ошибкой по теме. Сессия 2: агент должен дать задание по этой же теме.
-SESSIONS = {"3B": "My mother is doctor in a big hospital.", "2A": "I have seen him yesterday.", "2B": "She has been knowing him for ten years.",
-            "3A": "My brother is more taller than me.", "4A": "You must to wear a helmet here.",
-            "5B": "I am not used to drive on the left.", "6A": "This house built in 1990.",
-            "7A": "If it will rain tomorrow we will stay at home.", "8A": "She asked me where did I live.",
-            "9A": "If I would have known about it, I would have come."}
+
+def scenarios(name):
+    with (DATA / f"{name}.csv").open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+MESSAGES = [r["text"] for r in scenarios("dialogs")]
+SESSIONS = {r["topic"]: r["text"] for r in scenarios("sessions")}
 
 
 ALLOWED = {"requests": ("label", {"speaking", "curriculum", "srs", "memory"}), "phrases": ("label", {"0", "1"}),
@@ -154,16 +151,21 @@ def eval_sessions(llm, tag, folder):
     def one(item):
         topic, text = item
         path = Path(folder) / f"s_{topic}.db"
-        Tutor(Tools(llm, Storage(path))).ask("student", "first", text)
+        first = Tutor(Tools(llm, Storage(path))).ask("student", "first", text)
         second = Tutor(Tools(llm, Storage(path)))
-        got = second.ask("student", "second", "Что мне повторить?", mode="srs")["card"]["topicId"]
-        control = second.ask("newcomer", "second", "Что мне повторить?", mode="srs")["card"]["topicId"]
+        reply = second.ask("student", "second", "Что мне повторить?", mode="srs")
+        got = reply["card"]["topicId"]
+        control = second.ask("newcomer", "second", "Что мне повторить?", mode="srs")
         return {"topic": topic, "first_session": text, "second_session_topic": got, "ok": got == topic,
-                "newcomer_topic": control}
+                "newcomer_topic": control["card"]["topicId"],
+                "first_fallback": bool(first["fallbacks"]), "second_fallback": bool(reply["fallbacks"]),
+                "control_fallback": bool(control["fallbacks"]),
+                "first_topics": " ".join(e["topic_id"] for e in first["errors"])}
     rows = parallel(one, SESSIONS.items())
     save_rows(f"{tag}_sessions", rows)
     return {"n": len(rows), "correct": sum(r["ok"] for r in rows),
-            "newcomer_same_topic": sum(r["newcomer_topic"] == r["topic"] for r in rows)}
+            "newcomer_same_topic": sum(r["newcomer_topic"] == r["topic"] for r in rows),
+            "pairs_with_fallback": sum(r["first_fallback"] or r["second_fallback"] for r in rows)}
 
 
 def eval_dialogs(llm, tag, folder):
@@ -171,17 +173,44 @@ def eval_dialogs(llm, tag, folder):
     tutor, rows = Tutor(Tools(llm, Storage(Path(folder) / "dialog.db"))), []
     for text in MESSAGES:
         started = time.perf_counter()
+        agent = ""
         try:
             out = tutor.ask("student", "dialog", text)
+            agent = out["agent"]
             ok, tokens, note = not out["fallbacks"], out["tokens"], "; ".join(out["fallbacks"])
         except Exception as exc:  # падение — тоже результат
-            ok, tokens, note = False, 0, repr(exc)
-        rows.append({"text": text, "seconds": round(time.perf_counter() - started, 2), "tokens": tokens, "ok": ok, "note": note})
+            ok, tokens, note = False, 0, explain_error(exc)
+        rows.append({"text": text, "seconds": round(time.perf_counter() - started, 2), "tokens": tokens, "ok": ok, "note": note, "agent": agent})
     save_rows(f"{tag}_dialogs", rows)
     seconds = [r["seconds"] for r in rows]
     return {"n": len(rows), "ok": sum(r["ok"] for r in rows), "mean_seconds": round(statistics.mean(seconds), 2),
             "median_seconds": round(statistics.median(seconds), 2), "max_seconds": max(seconds),
             "mean_tokens": round(statistics.mean(r["tokens"] for r in rows))}
+
+
+def evaluate(llm, output_dir, retries=0):
+    """Run the same five sets for the original CLI and the portable benchmark."""
+    output_dir = Path(output_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    mode = "llm" if llm is not None else "rules"
+    tag = output_dir / mode
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        tools = Tools(llm, Storage(Path(folder) / "x.db"))
+        print("1/5 диспетчер"); router_result, a = eval_router(tools, tag, retries)
+        print("2/5 поиск ошибок (набор прошлой версии)"); phrases, b = eval_phrases(tools, tag, retries)
+        print("3/5 темы и память"); topics, c = eval_topics(tools, tag, retries)
+        failed = sum(r["failed"] for r in a + b + c)
+        if llm and failed > len(a + b + c) * 0.1:
+            sys.exit(f"Нейросеть не ответила на {failed} запросов из {len(a + b + c)}. Метрики не сохранены: "
+                     "проверьте доступ к API и поддержку структурированных ответов.")
+        print("4/5 память между сессиями"); sessions = eval_sessions(llm, tag, folder)
+        print("5/5 время и стабильность"); dialogs = eval_dialogs(llm, tag, folder)
+    summary = {"mode": mode, "model": llm.settings.model if llm else "правила без LLM",
+               "date": datetime.now().strftime("%d.%m.%Y %H:%M"), "topics_in_course": len(TOPICS) - 1,
+               "router": router_result, "phrases": phrases, "memory": topics, "sessions": sessions, "dialogs": dialogs,
+               "failed_calls": failed, "retries": retries, "workers": WORKERS}
+    (output_dir / f"{mode}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return summary
 
 
 def main():
@@ -197,25 +226,8 @@ def main():
     settings = load_settings()
     if not args.rules and not settings.has_key:
         sys.exit("В файле .env нет ключа. Вставьте его или запустите с --rules.")
-    llm, tag = (None, "rules") if args.rules else (LLM(settings), "llm")
-    RESULTS.mkdir(exist_ok=True)
     started = time.perf_counter()
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-        tools = Tools(llm, Storage(Path(folder) / "x.db"))
-        print("1/5 диспетчер"); router_result, a = eval_router(tools, tag, args.retry_failed)
-        print("2/5 поиск ошибок (набор прошлой версии)"); phrases, b = eval_phrases(tools, tag, args.retry_failed)
-        print("3/5 темы и память"); topics, c = eval_topics(tools, tag, args.retry_failed)
-        failed = sum(r["failed"] for r in a + b + c)
-        if llm and failed > len(a + b + c) * 0.1:
-            sys.exit(f"Нейросеть не ответила на {failed} запросов из {len(a + b + c)}. Метрики не сохранены: "
-                     "проверьте ключ командой python check_key.py")
-        print("4/5 память между сессиями"); sessions = eval_sessions(llm, tag, folder)
-        print("5/5 время и стабильность"); dialogs = eval_dialogs(llm, tag, folder)
-    summary = {"mode": tag, "model": settings.model if llm else "правила без LLM",
-               "date": datetime.now().strftime("%d.%m.%Y %H:%M"), "topics_in_course": len(TOPICS) - 1,
-               "router": router_result, "phrases": phrases, "memory": topics, "sessions": sessions, "dialogs": dialogs,
-               "failed_calls": failed}
-    (RESULTS / f"{tag}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary = evaluate(None if args.rules else LLM(settings), RESULTS, args.retry_failed)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     print(f"\nГотово за {time.perf_counter() - started:.0f} с. Сводка и ответы сохранены в results/")
 

@@ -1,4 +1,4 @@
-"""Recompute the report from the offline run and the team's archived counts."""
+"""Metrics shared by the historical CSV and by fresh model runs."""
 import csv
 import json
 from pathlib import Path
@@ -7,29 +7,46 @@ RESULTS = Path(__file__).resolve().parents[1] / "results"
 
 
 def metrics(data):
+    def fraction(a, b):
+        return a / b if b else None
+
     def f1(d):
-        return 2*d["tp"]/(2*d["tp"] + d["fp"] + d["fn"])
+        return fraction(2*d["tp"], 2*d["tp"] + d["fp"] + d["fn"])
+
     def share(k):
-        return data[k]["correct"]/data[k]["n"]
+        return fraction(data[k]["correct"], data[k]["n"])
+
     m = data["memory"]
     return {
         "routing": share("router"),
         "phrases_f1": f1(data["phrases"]),
         "all_topics_f1": f1(m),
-        "correct_topic": m["topic_correct"]/m["topic_total"],
-        "memory_precision": m["topic_correct"]/m["saved"],
+        "correct_topic": fraction(m["topic_correct"], m["topic_total"]),
+        "memory_precision": fraction(m["topic_correct"], m["saved"]),
         "sessions": share("sessions"),
-        "no_fallback": data["dialogs"]["ok"]/data["dialogs"]["n"],
+        "no_fallback": fraction(data["dialogs"]["ok"], data["dialogs"]["n"]),
     }
 
 
-if __name__ == "__main__":
-    def load(name):
-        return metrics(json.loads((RESULTS/name).read_text(encoding="utf-8")))
-    rules = load("rules.json")
-    team = load("team_measurement.json")
-    with (RESULTS/"comparison.csv").open("w", encoding="utf-8", newline="") as stream:
+def load(name):
+    return json.loads((RESULTS / name).read_text(encoding="utf-8"))
+
+
+def percent(value):
+    return round(100 * value, 1) if value is not None else None
+
+
+def write_comparison(dest, current=None):
+    columns = {"local_rules_pct": metrics(load("rules.json")),
+               "reported_gigachat_pct": metrics(load("team_measurement.json"))}
+    if current is not None:
+        columns["current_run_pct"] = metrics(current)
+    with (dest / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["metric", "local_rules_pct", "reported_gigachat_pct"])
-        for key in rules:
-            writer.writerow([key, round(100*rules[key],1), round(100*team[key],1)])
+        writer.writerow(["metric", *columns])
+        for key in columns["local_rules_pct"]:
+            writer.writerow([key, *(percent(col[key]) for col in columns.values())])
+
+
+if __name__ == "__main__":
+    write_comparison(RESULTS)
