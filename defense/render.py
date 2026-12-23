@@ -63,6 +63,28 @@ def read(name):
     return (SRC / f"{name}.html").read_text(encoding="utf-8")
 
 
+def rehearsal(entries):
+    """Keep live scripts together, followed by rehearsals and the Q&A pages."""
+    pages = []
+    rows = []
+    for i, entry in enumerate(entries):
+        name = re.search(r"<h2>(.*?)</h2>", entry)[1]
+        parts = re.findall(r"<section\b.*?</section>", entry, re.S)
+        live = 2 + i
+        extended = live + len(entries)
+        faq = 2 + 2 * len(entries) + 3 * i
+        numbers = (live, extended, faq, faq + 1, faq + 2)
+        if len(parts) != len(numbers):
+            raise ValueError(f"{name} needs five pages")
+        for n, part in zip(numbers, parts):
+            pages.append((n, part.replace("<section ", f'<section id="p{n}" ', 1)))
+        links = [f'<a href="#p{n}">{n}</a>' for n in numbers]
+        rows.append(f"<tr><td>{name}</td><td>{links[0]}</td><td>{links[1]}</td>"
+                    f"<td>{links[2]} {links[3]} {links[4]}</td></tr>")
+    order = read("order").replace("{{contents}}", "".join(rows))
+    return order + "".join(page for _, page in sorted(pages))
+
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("parts",nargs="*",default=["slides","report","cards"])
@@ -74,10 +96,13 @@ if __name__ == "__main__":
             ok &= render(browser,read("slides"),OUT/f"{TEAM}_презентация.pdf",True)
         if "report" in parts:
             ok &= render(browser,read("report")+read("members"),OUT/f"{TEAM}_отчёт.pdf")
+        if "cards" in parts or "questions" in parts:
+            questions = read("questions").replace("{{cards}}", read("cards"))
+            (OUT/"Вопросы.html").write_text(questions, encoding="utf-8")
         if "cards" in parts:
             (OUT/"cards").mkdir(exist_ok=True)
             entries = read("cards").split("<!-- split -->")
-            ok &= render(browser,read("order")+"".join(entries),OUT/"Репетиция.pdf")
+            ok &= render(browser,rehearsal(entries),OUT/"Репетиция.pdf")
             for part in entries:
                 name = re.search('data-person="([^"]+)"',part)[1]
                 ok &= render(browser,part,OUT/"cards"/f"Речь_{name}.pdf")

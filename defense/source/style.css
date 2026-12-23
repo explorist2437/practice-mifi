@@ -118,3 +118,27 @@ ul,ol {padding-left:22px}
 .speaker .time {margin:14px 0 7px}
 .speaker:not([data-person]) td,.speaker:not([data-person]) th {padding:6px 9px}
 .speaker:not([data-person]) .lead {font-size:18px}
+
+/* Speaker notes use the same print margins as the report. */
+.speaker.live .note {background:var(--tint);border-color:var(--teal);font-size:15px;margin-top:3px}
+.speaker.live .time,.speaker.extended .time {margin:10px 0 7px;font-size:18px}
+.speaker.live .lead,.speaker.extended .lead {font-size:16px}
+.speaker.extended .talk {font-size:16.5px;line-height:1.39}
+.speaker.faq {counter-reset:question}
+.speaker.faq.later {counter-reset:question 8}
+.speaker.faq h2 {font-size:30px;margin-bottom:12px}
+.faq article {padding:9px 0 9px 42px;position:relative;border-bottom:1px solid #dce4ec}
+.faq article:last-child {border-bottom:none}
+.faq article:before {position:absolute;left:0;top:10px;counter-increment:question;content:counter(question, decimal-leading-zero);color:var(--teal);background:var(--tint);font-size:14px;font-weight:700;padding:3px 6px;border-radius:5px}
+.report .faq h3 {font-size:16.5px;line-height:1.3;letter-spacing:-.012em;margin:0 0 4px;text-wrap:pretty}
+.faq article p {margin:0;font-size:15px;line-height:1.35;color:#29425c}
+.report .order h3 {margin:7px 0 5px}
+.report .order,.report .order table {font-size:14.5px}
+.report .order .lead {font-size:16px}
+.report .order table :is(td,th) {padding:5px 8px}
+.order .contents a {font-weight:bold;display:inline-block;padding-right:10px}
+.order .note {padding:12px 15px;margin-top:0}
+.speaker.faq.proof {counter-reset:question 16}
+.faq.proof article {padding-top:14px;padding-bottom:14px}
+.faq.proof aside {background:var(--pale);color:var(--sub);padding:10px 14px;font-size:14px;line-height:1.4;margin-top:8px;overflow-wrap:anywhere;border-left:3px solid var(--gold)}
+.faq.proof article:before {top:14px}
