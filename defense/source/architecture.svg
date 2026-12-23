@@ -1,36 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360">
-  <title>OxfordFox. Потоки данных в браузере</title>
-  <defs>
-    <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#72829a"/></marker>
-  </defs>
-  <rect width="1040" height="360" rx="18" fill="#f1f5fa"/>
-  <g stroke="#72829a" stroke-width="3" marker-end="url(#arrow)" fill="none">
-    <path d="M233 180H263V68H301"/>
-    <path d="M233 180H301"/>
-    <path d="M233 180H263V292H301"/>
-    <path d="M591 68H637V150H674"/>
-    <path d="M591 180H674"/>
-    <path d="M591 292H637V210H674"/>
-    <path d="M840 228V264"/>
-    <path d="M840 132V96"/>
-  </g>
-  <rect x="22" y="115" width="211" height="130" rx="12" fill="#142842"/>
-  <g fill="#fff" stroke="#bacedc" stroke-width="2">
-    <rect x="308" y="23" width="283" height="90" rx="12"/>
-    <rect x="308" y="135" width="283" height="90" rx="12"/>
-    <rect x="308" y="247" width="283" height="90" rx="12"/>
-    <rect x="680" y="21" width="320" height="72" rx="12"/>
-    <rect x="680" y="267" width="320" height="72" rx="12"/>
-  </g>
-  <rect x="680" y="132" width="320" height="96" rx="12" fill="#087666"/>
-  <g font-family="Noto Sans, sans-serif" text-anchor="middle" fill="#142842" font-size="24" font-weight="bold">
-    <text fill="white" x="127" y="165">Ученик</text>
-    <text x="450" y="62">Урок и квиз</text><text x="450" y="174">Чат Барнаби</text><text x="450" y="286">Повторение</text>
-    <text x="840" y="51">Интерфейс</text><text x="840" y="173" fill="white">appState</text><text x="840" y="297">localStorage</text>
-    <g font-size="19" font-weight="400">
-      <text x="127" y="196" fill="white">Выбор ответа</text><text x="127" y="220" fill="white">или сообщения</text>
-      <text x="450" y="91">Сверка с ключом</text><text x="450" y="203">Детектор → выбор роли</text><text x="450" y="315">Оценка от 1 до 4</text>
-      <text x="840" y="78">Подсказка, XP и журнал</text><text x="840" y="204" fill="white">Баллы и слабые темы</text><text x="840" y="324">Сохранение профиля</text>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="358" viewBox="0 0 1120 358">
+<title>Как агенты OxfordFox обрабатывают одно сообщение</title>
+<defs><marker id="end" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#627991"/></marker></defs>
+<rect width="1120" height="358" rx="20" fill="#f1f5fa"/>
+<g fill="none" stroke="#627991" stroke-width="3" marker-end="url(#end)">
+<path d="M183 134H215V68H246"/><path d="M183 134H215V198H246"/>
+<path d="M498 68H530V104H565"/><path d="M498 198H530V164H565"/>
+<path d="M712 134H760V43H810"/><path d="M712 134H760V106H810"/><path d="M712 134H760V169H810"/><path d="M712 134H760V232H810"/>
+<path d="M371 244V283"/><path d="M954 290V261"/>
+</g>
+<rect x="17" y="77" width="166" height="114" rx="13" fill="#142842"/>
+<g stroke="#c1d1df" stroke-width="2" fill="white">
+<rect x="250" y="22" width="248" height="92" rx="12"/><rect x="250" y="152" width="248" height="92" rx="12"/>
+<rect x="815" y="16" width="282" height="54" rx="11"/><rect x="815" y="79" width="282" height="54" rx="11"/>
+<rect x="815" y="142" width="282" height="54" rx="11"/><rect x="815" y="205" width="282" height="54" rx="11"/>
+</g>
+<rect x="570" y="76" width="142" height="116" rx="13" fill="#ffbc36"/>
+<rect x="250" y="287" width="847" height="56" rx="12" fill="#087666"/>
+<g font-family="Noto Sans, sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#142842">
+<text fill="white" x="100" y="123">Flask API</text>
+<text x="374" y="61">1 · Router</text><text x="374" y="191">3 · Memory</text>
+<text x="641" y="127">Выбор</text><text x="641" y="156">ответа</text>
+<text x="956" y="51">2 · Диалог</text><text x="956" y="114">5 · Объяснение</text>
+<text x="956" y="177">3 · Разбор ошибок</text><text x="956" y="240">4 · Тренировка</text>
+<text x="672" y="323" fill="white">SQLite   /   Профиль, история чата и расписание FSRS</text>
+<g font-weight="400" font-size="19"><text x="100" y="155" fill="white">/api/chat</text>
+<text x="374" y="90">Цель запроса</text><text x="374" y="220">Ошибка и тема</text></g></g></svg>

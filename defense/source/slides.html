@@ -1,88 +1,100 @@
-<section class="cover" data-part="КП3   /   Б26-265">
-<div class="brand"><div><h1>OxfordFox <strong>AI</strong></h1><p class="lead" style="margin-top:24px">Тренажёр английского B1–B1+</p></div>{{fox}}</div>
-<p style="font-size:38px;line-height:1.28">Как превратить <strong>have seen yesterday</strong><br>в подсказку и тему для повторения?</p>
-<p style="margin-top:38px" class="fine">{{names}}</p>
+<section class="cover" data-part="Команда 26   /   WhatInChest">
+<div class="brand"><div><h1>OxfordFox <strong>AI</strong></h1><p class="lead" style="margin-top:20px">Английский B1 · Персональные тренировки</p></div>{{fox}}</div>
+<p style="font-size:44px;line-height:1.25">Как вчерашняя ошибка становится<br><strong>сегодняшним заданием?</strong></p>
+<p style="margin-top:36px" class="fine">Борунов &nbsp; · &nbsp; Климов &nbsp; · &nbsp; Метечко &nbsp; · &nbsp; Попков &nbsp; · &nbsp; Лукьянчиков</p>
 </section>
-<section data-part="01   /   Путь разработки">
-<h2>Что мешало пройти урок целиком</h2>
-<div class="grid" style="grid-template-columns:1.12fr 1fr">
-<div><h3>01 &nbsp; Запуск</h3><p>HTML искал скрипт и стили в пустых папках. Восстановили пути и собрали CSS локально.</p>
-<h3>02 &nbsp; Прохождение</h3><p>Раньше урок можно было закрыть сразу. Теперь каждый вопрос нужно решить хотя бы один раз.</p>
-<h3>03 &nbsp; Проверка</h3><p>Добавили разметку фраз, сравнение версий и полный прогон по заданиям.</p></div>
-<figure><img src="../media/map.png"><figcaption>Карта курса · 15 уроков, 45 вопросов, 60 слов</figcaption><div class="note fine">Этапы восстановлены по исходной загрузке и текущей версии. План КП2 недоступен.</div></figure>
+<section data-part="02   /   Задача ученика">
+<h2>Ученик закрыл чат. Что ему повторить?</h2>
+<div class="grid" style="margin-top:12px">
+<div><div class="eyebrow">Первый разговор</div><div class="example">I <b>have seen</b> him<br>yesterday.</div>
+<p>Слово <i>yesterday</i> указывает на завершённое прошлое. Подойдёт <strong>I saw him yesterday.</strong></p></div>
+<div><div class="eyebrow">Следующая сессия</div><div class="example">«Что мне<br>повторить?»</div>
+<p>Ученик не называет тему. В его профиле осталась запись о выборе времени в уроке <strong>2A</strong>.</p></div>
+</div>
+<div class="hint">Цель — предложить упражнение по слабой теме даже в новом диалоге.</div>
+</section>
+<section data-part="03   /   План и результат">
+<h2>Как связали курс с помощником</h2>
+<div class="zones">
+<div><h3>Ноябрь · КП2</h3><p>Сайт с уроками и прототип агентов работали отдельно. Чат искал ключевые слова.</p>
+<h3>Проверка на 15 темах</h3><p>Правила заметили лишь <strong>4 ошибки из 45</strong>. Добавили анализ свободного текста через модель.</p>
+<h3>Декабрь · КП3</h3><p>Связали сайт с сервером. Слабые темы храним в SQLite, интервалы считает FSRS.</p></div>
+<div><figure><img src="../media/lesson.png"><figcaption>Урок 2A · Present Perfect и Past Simple</figcaption></figure>
+<p class="fine">В курсе 15 уроков, 45 вопросов и 60 словарных карточек.</p></div>
 </div>
 </section>
-<section data-part="02   /   Архитектура">
-<h2>Урок, чат и повторение делят один профиль</h2>
-<img style="width:89%;margin:0 auto 17px" src="architecture.svg">
-<p class="fine" style="text-align:center">Пять ролей в JavaScript. Маршрутизатор выбирает теорию, разбор ошибок, диалог или повторение.<br>Подсказки работают по правилам. Сеть нужна только для внешнего видео.</p>
+<section data-part="04   /   Архитектура">
+<h2>Два агента читают сообщение параллельно</h2>
+<img style="width:94%;margin:0 auto 15px" src="architecture.svg">
+<p class="fine" style="text-align:center">LangGraph ждёт оба результата. Если нужна теория, методист получает правило и примеры из урока.<br>Для тренировки агент читает сохранённые темы и сроки повторения.</p>
 </section>
-<section data-part="03   /   Демонстрация • Unit 2A">
-<h2>«Two days ago» подсказывает Past Simple</h2>
+<section data-part="05   /   Демонстрация" id="demo">
+<h2>После перезапуска вернулась тема 2A</h2>
+<div class="zones" style="grid-template-columns:1fr 1.22fr;gap:30px">
+<div><h3>1 · Ошибка в чате</h3><img src="../media/fix.png">
+<h3 style="margin-top:25px">2 · Профиль ученика</h3><img src="../media/profile.png">
+</div>
+<div><h3>3 · Вопрос в новой вкладке</h3>
+<p>«Что мне повторить?»</p><img src="../media/solved.png">
+<p class="fine" style="margin-top:17px">Ученик получил 2A. Для нового профиля тот же запрос открывает первый урок 1A.</p>
+<div class="hint fine"><a href="{{repo}}/blob/main/defense/media/demo.mp4">Запись · 28 с</a> &nbsp; Офлайн-режим с правилами</div>
+</div>
+</div>
+</section>
+<section data-part="06   /   Технические метрики">
+<h2>Почему одного показателя F1 мало</h2>
+<table class="smalltable"><tr><th>Что проверяли</th><th>Правила</th><th>Режим GigaChat</th></tr>
+<tr><td>Выбор роли по запросу</td><td>29 / 40</td><td><strong>39 / 40</strong></td></tr>
+<tr><td>Обнаружение ошибки, F1 по 15 темам</td><td>16,3%</td><td><strong>100%</strong></td></tr>
+<tr><td>Верная тема среди ошибочных фраз</td><td>3 / 45</td><td><strong>43 / 45</strong></td></tr>
+<tr><td>Нужная тема в новой сессии</td><td>2 / 10</td><td><strong>8 / 10</strong></td></tr>
+</table>
+<p class="fine">Отметить ошибку и выбрать правильный урок — разные задачи. В двух случаях GigaChat нашёл ошибку, но отнёс её к соседней теме.</p>
+<div class="note fine">Замер команды от 23 декабря. В первых трёх наборах повторяли только сбойные запросы. До повторов на правила перешли 28 из 140 примеров, после — один.</div>
+</section>
+<section data-part="07   /   Память между сессиями">
+<h2>Как проверили память между сессиями</h2>
+<div class="zones">
+<div><p class="eyebrow">10 пар сессий · свободная фраза</p>
+<div class="bar"><span>Правила</span><i style="--w:20%;--color:#8393a8"></i><b>2/10</b></div>
+<div class="bar"><span>GigaChat</span><i style="--w:80%"></i><b>8/10</b></div>
+<p>В первой сессии ученик ошибается. Во второй он просит повторение. Сравниваем тему карточки с эталоном.</p>
+<p class="fine">Для тем 2B и 3A в режиме модели пришла стартовая карточка 1A.</p>
+</div>
+<div class="hint" style="margin:0;padding:24px">
+<h3>Проверка с готовой темой</h3>
+<p class="score">15 / 15</p>
+<p>Если номер урока передаёт мини-тест, после перезапуска все темы восстановлены и выбраны верно.</p>
+<p class="fine">Пустой профиль всегда получает 1A. В 14 случаях ответ отличался от этого контроля.</p></div>
+</div>
+</section>
+<section data-part="08   /   Ошибки и ограничения">
+<h2>Где помощник ошибается</h2>
 <div class="grid">
-<figure><img src="../media/mistake.png"><figcaption>Попытка 1 · have seen. Тема попала в профиль.</figcaption></figure>
-<figure><img src="../media/correct.png"><figcaption>Попытка 2 · saw. Первый верный ответ даёт 20 XP.</figcaption></figure>
+<div><h3>Ошибка найдена, тема неверна</h3><div class="example" style="font-size:30px">She has been <b>knowing</b> him for ten years.</div>
+<p>В разметке это 2B, времена группы Perfect. Модель выбрала 1A, глаголы состояния. Упражнение меняется.</p></div>
+<div><h3>Диалог зависит от API</h3><p class="score rust" style="color:#a43b1d;margin:20px 0">2 из 10</p>
+<p>Только два сообщения прошли без перехода на правила. Были ответы 429 и пустой ответ модели.</p>
+<p class="fine">Медиана — 7,05 с. Максимум — 21,44 с. Учитываются все десять сообщений.</p></div>
 </div>
-<p class="fine"><strong>Офлайн-показ</strong> &nbsp; defense/media/demo.mp4 &nbsp; · &nbsp; 37 секунд</p>
+<div class="note fine">На небольшой размеченной выборке видны ошибки системы. Рост знаний на этих данных оценить нельзя.</div>
 </section>
-<section data-part="04   /   Проверка прототипа">
-<h2>Что осталось после перезагрузки?</h2>
-<div class="grid" style="grid-template-columns:1fr 1.15fr">
-<div><p class="big"><strong>360 → 480 XP</strong></p><p>Три верных ответа по 20 XP и ещё 60 XP за завершение 2A.</p>
-<img style="margin:22px 0 12px" src="../media/memory.png"><p class="fine">Ошибка остаётся в профиле. Повтор ответа после перезагрузки даёт 0 XP.</p></div>
-<div><h3>320 проверок условий прошли</h3>
-<table><tr><td>Структура курса</td><td>31</td></tr><tr><td>45 вопросов × 4 проверки</td><td>180</td></tr><tr><td>Завершение урока</td><td>30</td></tr><tr><td>Карточки и отметки видео</td><td>75</td></tr><tr><td>Интервалы повторения</td><td>4</td></tr></table>
-<p class="fine">Отдельно проверен путь в Chromium.<br><code>python tests/evaluate.py</code></p></div>
-</div>
+<section data-part="09   /   Ожидания и результат">
+<h2>Что получилось к финалу</h2>
+<table class="smalltable"><tr><th style="width:34%">План</th><th>Итог</th></tr>
+<tr><td>Запоминать слабые темы</td><td>Профиль переживает перезапуск. Тему можно увидеть в отладке и получить по ней карточку.</td></tr>
+<tr><td>Вести свободный диалог</td><td>Агенты подключены позже плана, в декабре. При недоступности модели остаются шаблоны и задания курса.</td></tr>
+<tr><td>Проверить пользу для ученика</td><td>На длительное наблюдение не хватило времени. Нужен отложенный тест на новых примерах.</td></tr>
+</table>
+<div class="hint">Сначала повысим стабильность диалога. Затем сравним, как часто ученики повторяют ту же ошибку через неделю.</div>
 </section>
-<section data-part="05   /   Детектор грамматических ошибок">
-<h2>Из 20 ошибок найдены 18</h2>
-<div class="grid">
-<div><h3>40 синтетических фраз</h3><p>20 с ошибкой и 20 контрольных. Проверяем Present Perfect и условия с if.</p>
-<table><tr><th>Фраза</th><th>Сигнал</th><th>Нет сигнала</th></tr>
-<tr><td>С ошибкой</td><td><strong>18</strong></td><td class="rust">2</td></tr>
-<tr><td>Без ошибки</td><td class="rust">4</td><td><strong>16</strong></td></tr></table>
-<p class="fine">Доля верных решений выросла с 24/40 до 34/40. Добавили сокращения, даты и новые местоимения.</p></div>
-<div><h3>F1 на одинаковых входах</h3>
-<div class="bar"><span>Было</span><i style="--w:52.94%;--color:#8393a8"></i><b>52,9%</b></div>
-<div class="bar"><span>Стало</span><i style="--w:85.71%"></i><b>85,7%</b></div>
-<p>Точность = 18 / 22 = <strong>81,8%</strong><br>Полнота = 18 / 20 = <strong>90%</strong></p>
-<p class="fine">F1 учитывает ложные тревоги и пропуски.<br>2 × 18 / (2 × 18 + 4 + 2) = 85,7%</p></div>
-</div>
-<div class="note fine">Примеры использовались при доработке. Для оценки на новых данных нужна отдельная выборка.</div>
-</section>
-<section data-part="06   /   Маршрутизация">
-<h2>Помощник верно выбрал роль 29 раз из 40</h2>
-<div class="grid"><div>
-<h3>Верно по каждой роли</h3>
-<div class="bar"><span>Теория</span><i style="--w:70%"></i><b>7/10</b></div>
-<div class="bar"><span>Ошибки</span><i style="--w:50%;--color:#d67b28"></i><b>5/10</b></div>
-<div class="bar"><span>Диалог</span><i style="--w:100%"></i><b>10/10</b></div>
-<div class="bar"><span>Повтор</span><i style="--w:70%"></i><b>7/10</b></div>
-<p class="fine">Отдельный набор из 40 размеченных запросов. Сравниваем метку роли в ответе с ожидаемой.</p>
-</div>
-<div><p class="big"><strong>72,5%</strong></p><p>Если всегда выбирать одну роль, получится 25%.</p>
-<div class="note">«Пришли карточки» → диалог<br><span class="fine">Ученик просил повторение. При отсутствии знакомого слова включается разговорная практика.</span></div>
-<p class="fine">Из 20 назначений диалога оправданы лишь 10.</p></div></div>
-</section>
-<section data-part="07   /   Ограничения">
-<h2>Правильная фраза тоже вызывает тревогу</h2>
-<div class="grid">
-<div><h3 class="rust">Лишняя подсказка</h3><div class="note" style="font-size:31px">Did you have lunch yesterday?</div>
-<p>Здесь have — смысловой глагол. Правило увидело have и yesterday и ошибочно записало тему в профиль.</p>
-<p class="fine">4 ложные тревоги на 20 контрольных фразах.</p></div>
-<div><h3 class="rust">Пропущенная ошибка</h3><div class="note" style="font-size:31px">They have left on 4 May 2018.</div>
-<p>Нужно <i>They left</i>. Дата с on не попадает под шаблон времени, поэтому подсказки нет.</p>
-<p class="fine">2 пропуска на 20 ошибочных фразах.</p></div>
-</div>
-<div class="hint">Следующий шаг — различать функцию have и проверять новые примеры, которые не использовались при настройке правил.</div>
-</section>
-<section class="cover" data-part="08   /   Итог">
-<h2>Ученик может вернуться к своей ошибке</h2>
-<div class="grid" style="grid-template-columns:1fr 1.12fr">
-<div><h3><strong>Что работает</strong></h3><p>Локальный урок, разбор ответа, профиль повторения и защита от повторной награды за вопрос.</p>
-<h3 style="margin-top:30px"><strong>Что ещё предстоит</strong></h3><p>Проверить пользу подсказок через неделю на новых заданиях. Пока нет данных об изменении знаний.</p></div>
-<figure><img src="../media/finish.png"><figcaption class="fine">Итог 2A после обновления страницы</figcaption></figure>
-</div>
-<p class="fine" style="margin-top:18px"><a href="{{repo}}">github.com/explorist2437/practice-mifi</a> &nbsp; · &nbsp; Данные в tests/ &nbsp; · &nbsp; Расчёты в results/</p>
+<section class="cover" data-part="10   /   WhatInChest • команда 26">
+<h2>Кто отвечает за каждый этап</h2>
+<table class="compact"><tr><td>Андрей Борунов</td><td>Капитан, маршрутизация</td></tr>
+<tr><td>Андрей Климов</td><td>Диалог, английский, живой показ</td></tr>
+<tr><td>Виктор Метечко</td><td>Память, интеграция, метрики</td></tr>
+<tr><td>Михаил Попков</td><td>Тренажёр, интервалы и запись</td></tr>
+<tr><td>Владимир Лукьянчиков</td><td>Объяснения, отчёт и презентация</td></tr></table>
+<p style="margin-top:18px"><a href="{{repo}}">github.com/explorist2437/practice-mifi</a></p>
+<p class="fine">Код в backend/agents/ &nbsp; · &nbsp; Наборы в evaluation/data/ &nbsp; · &nbsp; Результаты в results/</p>
 </section>

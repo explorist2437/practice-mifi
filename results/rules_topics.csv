@@ -1,0 +1,61 @@
+id,text,expected_topic,topics,corrections,expected,found,topic_ok,saved,duplicates,rejected,failed
+T01,I am knowing the answer to this question.,1A,,,True,False,False,0,0,0,False
+T02,She is wanting a new phone for her birthday.,1A,,,True,False,False,0,0,0,False
+T03,Please be quiet because the baby sleeps right now.,1A,,,True,False,False,0,0,0,False
+T04,Look at those clouds! It going to rain.,1B,,,True,False,False,0,0,0,False
+T05,I going to visit my grandmother next weekend.,1B,,,True,False,False,0,0,0,False
+T06,"The phone is ringing. Don't worry, I going to answer it.",1B,,,True,False,False,0,0,0,False
+T07,We have visited Paris in 2015.,2A,2A,"Past Simple, например: I saw him yesterday",True,True,True,1,0,0,False
+T08,Did you ever been to London?,2A,,,True,False,False,0,0,0,False
+T09,I have finished my homework an hour ago.,2A,2A,"Past Simple, например: I saw him yesterday",True,True,True,1,0,0,False
+T10,I am waiting for you since two o'clock.,2B,,,True,False,False,0,0,0,False
+T11,She has been knowing him for ten years.,2B,,,True,False,False,0,0,0,False
+T12,How long are you learning English?,2B,,,True,False,False,0,0,0,False
+T13,This book is more interesting that the film.,3A,,,True,False,False,0,0,0,False
+T14,My brother is more taller than me.,3A,,,True,False,False,0,0,0,False
+T15,It was the most bad day of my life.,3A,,,True,False,False,0,0,0,False
+T16,My mother is doctor in a big hospital.,3B,,,True,False,False,0,0,0,False
+T17,I usually go to the work by bus.,3B,,,True,False,False,0,0,0,False
+T18,Sun is very bright today.,3B,,,True,False,False,0,0,0,False
+T19,You must to wear a helmet here.,4A,,,True,False,False,0,0,0,False
+T20,I will can help you tomorrow.,4A,,,True,False,False,0,0,0,False
+T21,He should to see a doctor.,4A,,,True,False,False,0,0,0,False
+T22,I goed to the cinema with my friends yesterday.,5A,,,True,False,False,0,0,0,False
+T23,The sun shined when we were leaving the house.,5A,,,True,False,False,0,0,0,False
+T24,When we arrived the train already left.,5A,,,True,False,False,0,0,0,False
+T25,I used to playing football when I was a child.,5B,,,True,False,False,0,0,0,False
+T26,I am not used to drive on the left.,5B,,,True,False,False,0,0,0,False
+T27,She didn't used to like coffee.,5B,,,True,False,False,0,0,0,False
+T28,This house built in 1990.,6A,,,True,False,False,0,0,0,False
+T29,The film was direct by a famous actor.,6A,,,True,False,False,0,0,0,False
+T30,English is speak in many countries.,6A,,,True,False,False,0,0,0,False
+T31,That mustn't be Anna because she is in Paris today.,6B,,,True,False,False,0,0,0,False
+T32,She must to be tired after the long trip.,6B,,,True,False,False,0,0,0,False
+T33,He might to be at work now.,6B,,,True,False,False,0,0,0,False
+T34,If it will rain tomorrow we will stay at home.,7A,,,True,False,False,0,0,0,False
+T35,I will call you when I will arrive.,7A,,,True,False,False,0,0,0,False
+T36,If I would have more money I would buy a car.,7A,9A,"If + Past Perfect, например: If I had known",True,True,False,1,0,0,False
+T37,She asked me where did I live.,8A,,,True,False,False,0,0,0,False
+T38,He said me that he was tired.,8A,,,True,False,False,0,0,0,False
+T39,The teacher told us don't talk.,8A,,,True,False,False,0,0,0,False
+T40,If I would have known about it I would have come.,9A,9A,"If + Past Perfect, например: If I had known",True,True,True,1,0,0,False
+T41,If she had studied she would passed the exam.,9A,,,True,False,False,0,0,0,False
+T42,You should called me yesterday.,9A,,,True,False,False,0,0,0,False
+T43,The man which lives next door is a pilot.,10A,,,True,False,False,0,0,0,False
+T44,You like tea don't it?,10A,,,True,False,False,0,0,0,False
+T45,"My father, that is sixty, still plays football.",10A,,,True,False,False,0,0,0,False
+T46,I went to the park with my dog yesterday.,,,,False,False,False,0,0,0,False
+T47,She has worked here since 2019.,,,,False,False,False,0,0,0,False
+T48,If I had more time I would learn Spanish.,,,,False,False,False,0,0,0,False
+T49,We have never been to Japan.,,,,False,False,False,0,0,0,False
+T50,The museum was built in the nineteenth century.,,,,False,False,False,0,0,0,False
+T51,He asked me where I worked.,,,,False,False,False,0,0,0,False
+T52,I'm used to getting up early.,,,,False,False,False,0,0,0,False
+T53,You don't have to come if you are busy.,,,,False,False,False,0,0,0,False
+T54,This is the best pizza I have ever eaten.,,,,False,False,False,0,0,0,False
+T55,They were watching TV when the lights went out.,,,,False,False,False,0,0,0,False
+T56,My sister is an engineer and she loves her job.,,,,False,False,False,0,0,0,False
+T57,I'll let you know as soon as I get home.,,,,False,False,False,0,0,0,False
+T58,That can't be Tom because he is in Madrid.,,,,False,False,False,0,0,0,False
+T59,The book that you gave me was great.,,,,False,False,False,0,0,0,False
+T60,If we had left earlier we would have caught the train.,,,,False,False,False,0,0,0,False

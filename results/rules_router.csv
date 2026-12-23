@@ -1,0 +1,41 @@
+id,label,text,actual,failed
+R01,curriculum,Объясни правило,curriculum,False
+R02,curriculum,Почему тут Past Simple?,curriculum,False
+R03,curriculum,Приведи пример,curriculum,False
+R04,curriculum,В чем разница между been и gone?,curriculum,False
+R05,curriculum,Как работает это время?,curriculum,False
+R06,curriculum,Мне непонятно это предложение,curriculum,False
+R07,curriculum,Хочу разобраться в теории,speaking,False
+R08,curriculum,Explain the difference,speaking,False
+R09,curriculum,Когда нужен этот глагол?,speaking,False
+R10,curriculum,Объясни задание,curriculum,False
+S01,srs,Дай задание,srs,False
+S02,srs,Что мне повторить?,srs,False
+S03,srs,Можно мини-тест?,srs,False
+S04,srs,Потренируемся,srs,False
+S05,srs,Запусти FSRS,srs,False
+S06,srs,Хочу тренировку,srs,False
+S07,srs,Пришли карточки,speaking,False
+S08,srs,Хочу ещё упражнение,speaking,False
+S09,srs,Quiz me please,speaking,False
+S10,srs,Дай тест по теме,srs,False
+M01,memory,Где моя ошибка?,memory,False
+M02,memory,Проверь фразу,memory,False
+M03,memory,Сколько у меня ошибок?,speaking,False
+M04,memory,Какие ошибки я делал раньше?,memory,False
+M05,memory,Проверь меня,memory,False
+M06,memory,В чем я ошибся?,speaking,False
+M07,memory,Покажи слабые места,speaking,False
+M08,memory,Как исправить мою ошибку?,memory,False
+M09,memory,Check my sentence,speaking,False
+M10,memory,Почему это ошибка?,curriculum,False
+D01,speaking,Hello,speaking,False
+D02,speaking,Давай поговорим о деньгах,speaking,False
+D03,speaking,How are you?,speaking,False
+D04,speaking,I really like London,speaking,False
+D05,speaking,Задай мне вопрос,speaking,False
+D06,speaking,Let us talk about music,speaking,False
+D07,speaking,Can we practice speaking?,speaking,False
+D08,speaking,Предложи диалог,speaking,False
+D09,speaking,Я приехал на фестиваль,speaking,False
+D10,speaking,Мне нравится путешествовать,speaking,False

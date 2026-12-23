@@ -1,0 +1,49 @@
+<style>
+body{background:#071325;overflow:hidden}
+main {position:fixed;left:50%;top:50%;width:1280px; height:720px;transform-origin:center}
+section:not(.active) {display:none}
+#player {position:fixed;inset:0;display:none;background:#071325;z-index:20;align-items:center;justify-content:center}
+#player.on {display:flex}
+video {width:100%;height:100%;object-fit:contain}
+#close{position:fixed;top:10px;right:10px;background:#142842;color:white;border:1px solid #8794a2;border-radius:20px;padding:8px 18px;font:16px sans-serif}
+#close:hover{background:#087666}
+#demo a {cursor:pointer}
+</style>
+<div id="player"><video controls playsinline preload="auto" src="{{video}}"></video><button id="close">Вернуться к слайду · Esc</button></div>
+<script>
+const main=document.querySelector("main"), pages=[...document.querySelectorAll("section")];
+const video=document.querySelector("video"), player=document.querySelector("#player");
+function resize(){main.style.transform="translate(-50%, -50%) scale("+Math.min(innerWidth/1280, innerHeight/720)+")";}
+window.addEventListener("resize",resize); resize();
+let selected=0;
+function show(i){
+  selected=Math.min(pages.length-1,Math.max(0,i));
+  pages.forEach((s,j)=>s.classList.toggle("active",j===selected));
+}
+function stop(){video.pause();player.classList.remove("on");}
+function play(){
+  show(4);player.classList.add("on");video.currentTime=0;
+  video.play().catch(()=>{});
+}
+function fullscreen(){
+  if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});
+}
+document.querySelector("#demo a").onclick=e=>{e.preventDefault();play()};
+document.querySelector("#close").onclick=stop;
+video.onended=stop;
+document.onkeydown=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==="Escape"){stop();return;}
+  if(player.classList.contains("on"))return;
+  if(["ArrowRight","PageDown","Enter"," "].includes(e.key))show(selected+1);
+  else if(["ArrowLeft","PageUp","Backspace"].includes(e.key))show(selected-1);
+  else if(e.code==="KeyV")play();
+  else if(e.code==="KeyF")fullscreen();
+  else if(e.key==="Home")show(0);
+  else if(e.key==="End")show(pages.length-1);
+  else return;
+  e.preventDefault();
+};
+main.onclick=e=>{if(!e.target.closest("a"))show(selected+(e.clientX<innerWidth*.22?-1:1))};
+show(0);
+</script>

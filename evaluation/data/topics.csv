@@ -1,0 +1,61 @@
+id,expected,text
+T01,1A,I am knowing the answer to this question.
+T02,1A,She is wanting a new phone for her birthday.
+T03,1A,Please be quiet because the baby sleeps right now.
+T04,1B,Look at those clouds! It going to rain.
+T05,1B,I going to visit my grandmother next weekend.
+T06,1B,"The phone is ringing. Don't worry, I going to answer it."
+T07,2A,We have visited Paris in 2015.
+T08,2A,Did you ever been to London?
+T09,2A,I have finished my homework an hour ago.
+T10,2B,I am waiting for you since two o'clock.
+T11,2B,She has been knowing him for ten years.
+T12,2B,How long are you learning English?
+T13,3A,This book is more interesting that the film.
+T14,3A,My brother is more taller than me.
+T15,3A,It was the most bad day of my life.
+T16,3B,My mother is doctor in a big hospital.
+T17,3B,I usually go to the work by bus.
+T18,3B,Sun is very bright today.
+T19,4A,You must to wear a helmet here.
+T20,4A,I will can help you tomorrow.
+T21,4A,He should to see a doctor.
+T22,5A,I goed to the cinema with my friends yesterday.
+T23,5A,The sun shined when we were leaving the house.
+T24,5A,When we arrived the train already left.
+T25,5B,I used to playing football when I was a child.
+T26,5B,I am not used to drive on the left.
+T27,5B,She didn't used to like coffee.
+T28,6A,This house built in 1990.
+T29,6A,The film was direct by a famous actor.
+T30,6A,English is speak in many countries.
+T31,6B,That mustn't be Anna because she is in Paris today.
+T32,6B,She must to be tired after the long trip.
+T33,6B,He might to be at work now.
+T34,7A,If it will rain tomorrow we will stay at home.
+T35,7A,I will call you when I will arrive.
+T36,7A,If I would have more money I would buy a car.
+T37,8A,She asked me where did I live.
+T38,8A,He said me that he was tired.
+T39,8A,The teacher told us don't talk.
+T40,9A,If I would have known about it I would have come.
+T41,9A,If she had studied she would passed the exam.
+T42,9A,You should called me yesterday.
+T43,10A,The man which lives next door is a pilot.
+T44,10A,You like tea don't it?
+T45,10A,"My father, that is sixty, still plays football."
+T46,,I went to the park with my dog yesterday.
+T47,,She has worked here since 2019.
+T48,,If I had more time I would learn Spanish.
+T49,,We have never been to Japan.
+T50,,The museum was built in the nineteenth century.
+T51,,He asked me where I worked.
+T52,,I'm used to getting up early.
+T53,,You don't have to come if you are busy.
+T54,,This is the best pizza I have ever eaten.
+T55,,They were watching TV when the lights went out.
+T56,,My sister is an engineer and she loves her job.
+T57,,I'll let you know as soon as I get home.
+T58,,That can't be Tom because he is in Madrid.
+T59,,The book that you gave me was great.
+T60,,If we had left earlier we would have caught the train.

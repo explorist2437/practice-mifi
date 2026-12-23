@@ -170,7 +170,6 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
 
 # mypy
 .mypy_cache/
@@ -225,3 +224,7 @@ __marimo__/
 # Local archives and credentials from the original upload
 /LLM.zip
 /XX_OxfordFox*.zip
+
+*.db
+*.db-*
+node_modules/

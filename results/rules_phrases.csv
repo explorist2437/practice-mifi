@@ -1,0 +1,41 @@
+id,text,expected,found,topics,failed
+P01,I have seen him yesterday.,True,True,2A,False
+P02,She has finished the test two hours ago.,True,True,2A,False
+P03,They have moved to Boston last year.,True,True,2A,False
+P04,He has bought a new phone last week.,True,True,2A,False
+P05,We have played chess last night.,True,True,2A,False
+P06,I’ve visited Spain in 2019.,True,True,2A,False
+P07,He's lost his keys yesterday.,True,True,2A,False
+P08,We haven't met them last summer.,True,True,2A,False
+P09,She has called me last Tuesday.,True,True,2A,False
+P10,I've been to Rome three years ago.,True,True,2A,False
+P11,Tom has arrived in 2020.,True,True,2A,False
+P12,They have left on 4 May 2018.,True,False,,False
+P13,"If I would have known, I would have called.",True,True,9A,False
+P14,"If he would be taller, he could reach it.",True,True,9A,False
+P15,"If we would live nearby, we would walk.",True,True,9A,False
+P16,"If she would have studied, she would have passed.",True,True,9A,False
+P17,"If they would own a car, they would drive.",True,True,9A,False
+P18,"If you would be a bird, you could fly.",True,True,9A,False
+P19,"If it would be warmer, I would swim.",True,True,9A,False
+P20,"If Anna would be older, she could vote.",True,False,,False
+N01,I saw him yesterday.,False,False,,False
+N02,She has finished the test.,False,False,,False
+N03,They moved last year.,False,False,,False
+N04,Have you ever been to Spain?,False,False,,False
+N05,I have lived here since last winter.,False,False,,False
+N06,I've been busy since yesterday.,False,False,,False
+N07,Did you have lunch yesterday?,False,True,2A,False
+N08,We have a photo from last summer.,False,True,2A,False
+N09,She has the last ticket.,False,False,,False
+N10,The party was two days ago.,False,False,,False
+N11,He has known her since 2019.,False,False,,False
+N12,I've already sent the file.,False,False,,False
+N13,"If I had known, I would have called.",False,False,,False
+N14,"If he were taller, he could reach it.",False,False,,False
+N15,"If we lived nearby, we would walk.",False,False,,False
+N16,"If she had studied, she would have passed.",False,False,,False
+N17,"If they had a car, they would drive.",False,False,,False
+N18,I wonder if you would help me.,False,True,9A,False
+N19,She asked if I would come.,False,True,9A,False
+N20,"If it were warmer, I would swim.",False,False,,False

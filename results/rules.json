@@ -1,0 +1,56 @@
+{
+  "mode": "rules",
+  "model": "правила без LLM",
+  "date": "23.12.2026 15:18",
+  "topics_in_course": 15,
+  "router": {
+    "n": 40,
+    "correct": 29,
+    "by_agent": {
+      "curriculum": 0.7,
+      "memory": 0.5,
+      "speaking": 1.0,
+      "srs": 0.7
+    }
+  },
+  "phrases": {
+    "n": 40,
+    "correct": 34,
+    "tp": 18,
+    "fp": 4,
+    "fn": 2,
+    "precision": 0.8182,
+    "recall": 0.9,
+    "f1": 0.8571
+  },
+  "memory": {
+    "n": 60,
+    "correct": 19,
+    "tp": 4,
+    "fp": 0,
+    "fn": 41,
+    "precision": 1.0,
+    "recall": 0.0889,
+    "f1": 0.1633,
+    "topic_correct": 3,
+    "topic_total": 45,
+    "saved": 4,
+    "memory_precision": 0.75,
+    "duplicates": 0,
+    "rejected_by_code": 0
+  },
+  "sessions": {
+    "n": 10,
+    "correct": 2,
+    "newcomer_same_topic": 0
+  },
+  "dialogs": {
+    "n": 10,
+    "ok": 10,
+    "mean_seconds": 0.02,
+    "median_seconds": 0.01,
+    "max_seconds": 0.13,
+    "mean_tokens": 0
+  },
+  "failed_calls": 0
+}

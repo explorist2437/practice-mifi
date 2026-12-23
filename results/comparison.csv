@@ -1,0 +1,8 @@
+metric,local_rules_pct,reported_gigachat_pct
+routing,72.5,97.5
+phrases_f1,85.7,100.0
+all_topics_f1,16.3,100.0
+correct_topic,6.7,95.6
+memory_precision,75.0,95.6
+sessions,20.0,80.0
+no_fallback,100.0,20.0

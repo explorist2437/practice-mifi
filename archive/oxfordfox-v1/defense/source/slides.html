@@ -1,0 +1,88 @@
+<section class="cover" data-part="КП3   /   Б26-265">
+<div class="brand"><div><h1>OxfordFox <strong>AI</strong></h1><p class="lead" style="margin-top:24px">Тренажёр английского B1–B1+</p></div>{{fox}}</div>
+<p style="font-size:38px;line-height:1.28">Как превратить <strong>have seen yesterday</strong><br>в подсказку и тему для повторения?</p>
+<p style="margin-top:38px" class="fine">{{names}}</p>
+</section>
+<section data-part="01   /   Путь разработки">
+<h2>Что мешало пройти урок целиком</h2>
+<div class="grid" style="grid-template-columns:1.12fr 1fr">
+<div><h3>01 &nbsp; Запуск</h3><p>HTML искал скрипт и стили в пустых папках. Восстановили пути и собрали CSS локально.</p>
+<h3>02 &nbsp; Прохождение</h3><p>Раньше урок можно было закрыть сразу. Теперь каждый вопрос нужно решить хотя бы один раз.</p>
+<h3>03 &nbsp; Проверка</h3><p>Добавили разметку фраз, сравнение версий и полный прогон по заданиям.</p></div>
+<figure><img src="../media/map.png"><figcaption>Карта курса · 15 уроков, 45 вопросов, 60 слов</figcaption><div class="note fine">Этапы восстановлены по исходной загрузке и текущей версии. План КП2 недоступен.</div></figure>
+</div>
+</section>
+<section data-part="02   /   Архитектура">
+<h2>Урок, чат и повторение делят один профиль</h2>
+<img style="width:89%;margin:0 auto 17px" src="architecture.svg">
+<p class="fine" style="text-align:center">Пять ролей в JavaScript. Маршрутизатор выбирает теорию, разбор ошибок, диалог или повторение.<br>Подсказки работают по правилам. Сеть нужна только для внешнего видео.</p>
+</section>
+<section data-part="03   /   Демонстрация • Unit 2A">
+<h2>«Two days ago» подсказывает Past Simple</h2>
+<div class="grid">
+<figure><img src="../media/mistake.png"><figcaption>Попытка 1 · have seen. Тема попала в профиль.</figcaption></figure>
+<figure><img src="../media/correct.png"><figcaption>Попытка 2 · saw. Первый верный ответ даёт 20 XP.</figcaption></figure>
+</div>
+<p class="fine"><strong>Офлайн-показ</strong> &nbsp; defense/media/demo.mp4 &nbsp; · &nbsp; 37 секунд</p>
+</section>
+<section data-part="04   /   Проверка прототипа">
+<h2>Что осталось после перезагрузки?</h2>
+<div class="grid" style="grid-template-columns:1fr 1.15fr">
+<div><p class="big"><strong>360 → 480 XP</strong></p><p>Три верных ответа по 20 XP и ещё 60 XP за завершение 2A.</p>
+<img style="margin:22px 0 12px" src="../media/memory.png"><p class="fine">Ошибка остаётся в профиле. Повтор ответа после перезагрузки даёт 0 XP.</p></div>
+<div><h3>320 проверок условий прошли</h3>
+<table><tr><td>Структура курса</td><td>31</td></tr><tr><td>45 вопросов × 4 проверки</td><td>180</td></tr><tr><td>Завершение урока</td><td>30</td></tr><tr><td>Карточки и отметки видео</td><td>75</td></tr><tr><td>Интервалы повторения</td><td>4</td></tr></table>
+<p class="fine">Отдельно проверен путь в Chromium.<br><code>python tests/evaluate.py</code></p></div>
+</div>
+</section>
+<section data-part="05   /   Детектор грамматических ошибок">
+<h2>Из 20 ошибок найдены 18</h2>
+<div class="grid">
+<div><h3>40 синтетических фраз</h3><p>20 с ошибкой и 20 контрольных. Проверяем Present Perfect и условия с if.</p>
+<table><tr><th>Фраза</th><th>Сигнал</th><th>Нет сигнала</th></tr>
+<tr><td>С ошибкой</td><td><strong>18</strong></td><td class="rust">2</td></tr>
+<tr><td>Без ошибки</td><td class="rust">4</td><td><strong>16</strong></td></tr></table>
+<p class="fine">Доля верных решений выросла с 24/40 до 34/40. Добавили сокращения, даты и новые местоимения.</p></div>
+<div><h3>F1 на одинаковых входах</h3>
+<div class="bar"><span>Было</span><i style="--w:52.94%;--color:#8393a8"></i><b>52,9%</b></div>
+<div class="bar"><span>Стало</span><i style="--w:85.71%"></i><b>85,7%</b></div>
+<p>Точность = 18 / 22 = <strong>81,8%</strong><br>Полнота = 18 / 20 = <strong>90%</strong></p>
+<p class="fine">F1 учитывает ложные тревоги и пропуски.<br>2 × 18 / (2 × 18 + 4 + 2) = 85,7%</p></div>
+</div>
+<div class="note fine">Примеры использовались при доработке. Для оценки на новых данных нужна отдельная выборка.</div>
+</section>
+<section data-part="06   /   Маршрутизация">
+<h2>Помощник верно выбрал роль 29 раз из 40</h2>
+<div class="grid"><div>
+<h3>Верно по каждой роли</h3>
+<div class="bar"><span>Теория</span><i style="--w:70%"></i><b>7/10</b></div>
+<div class="bar"><span>Ошибки</span><i style="--w:50%;--color:#d67b28"></i><b>5/10</b></div>
+<div class="bar"><span>Диалог</span><i style="--w:100%"></i><b>10/10</b></div>
+<div class="bar"><span>Повтор</span><i style="--w:70%"></i><b>7/10</b></div>
+<p class="fine">Отдельный набор из 40 размеченных запросов. Сравниваем метку роли в ответе с ожидаемой.</p>
+</div>
+<div><p class="big"><strong>72,5%</strong></p><p>Если всегда выбирать одну роль, получится 25%.</p>
+<div class="note">«Пришли карточки» → диалог<br><span class="fine">Ученик просил повторение. При отсутствии знакомого слова включается разговорная практика.</span></div>
+<p class="fine">Из 20 назначений диалога оправданы лишь 10.</p></div></div>
+</section>
+<section data-part="07   /   Ограничения">
+<h2>Правильная фраза тоже вызывает тревогу</h2>
+<div class="grid">
+<div><h3 class="rust">Лишняя подсказка</h3><div class="note" style="font-size:31px">Did you have lunch yesterday?</div>
+<p>Здесь have — смысловой глагол. Правило увидело have и yesterday и ошибочно записало тему в профиль.</p>
+<p class="fine">4 ложные тревоги на 20 контрольных фразах.</p></div>
+<div><h3 class="rust">Пропущенная ошибка</h3><div class="note" style="font-size:31px">They have left on 4 May 2018.</div>
+<p>Нужно <i>They left</i>. Дата с on не попадает под шаблон времени, поэтому подсказки нет.</p>
+<p class="fine">2 пропуска на 20 ошибочных фразах.</p></div>
+</div>
+<div class="hint">Следующий шаг — различать функцию have и проверять новые примеры, которые не использовались при настройке правил.</div>
+</section>
+<section class="cover" data-part="08   /   Итог">
+<h2>Ученик может вернуться к своей ошибке</h2>
+<div class="grid" style="grid-template-columns:1fr 1.12fr">
+<div><h3><strong>Что работает</strong></h3><p>Локальный урок, разбор ответа, профиль повторения и защита от повторной награды за вопрос.</p>
+<h3 style="margin-top:30px"><strong>Что ещё предстоит</strong></h3><p>Проверить пользу подсказок через неделю на новых заданиях. Пока нет данных об изменении знаний.</p></div>
+<figure><img src="../media/finish.png"><figcaption class="fine">Итог 2A после обновления страницы</figcaption></figure>
+</div>
+<p class="fine" style="margin-top:18px"><a href="{{repo}}">github.com/explorist2437/practice-mifi</a> &nbsp; · &nbsp; Данные в tests/ &nbsp; · &nbsp; Расчёты в results/</p>
+</section>

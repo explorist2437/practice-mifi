@@ -1,0 +1,10 @@
+{
+  "name": "oxfordfox-offline",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i ../../site/css/input.css -o ../../site/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

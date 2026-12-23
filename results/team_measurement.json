@@ -1,0 +1,11 @@
+{
+  "source": "26_WhatInChest_отчёт.html и 26_WhatInChest_презентация.html, сводка команды, без построчных llm_*.csv",
+  "model": "GigaChat/GigaChat-4-708B-A41",
+  "date": "23.12.2026 17:32",
+  "sequential_first_three": {"total":140, "initial_fallback":28, "after_retry":1},
+  "router": {"correct":39,"n":40,"by_agent":{"speaking":9,"curriculum":10,"memory":10,"srs":10},"per_agent":10,"mismatch":{"D05":"srs"}},
+  "phrases":{"n":40,"tp":20,"fn":0,"fp":0},
+  "memory":{"n":60,"tp":45,"fn":0,"fp":0,"topic_correct":43,"topic_total":45,"saved":45,"duplicates":0,"mismatch":{"T11":"1A","T32":"4A"}},
+  "sessions":{"n":10,"correct":8,"mismatch":{"2B":"1A","3A":"1A"}},
+  "dialogs":{"n":10,"ok":2,"median_seconds":7.05,"max_seconds":21.44,"mean_tokens":522}
+}
